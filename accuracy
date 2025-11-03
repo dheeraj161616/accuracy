@@ -1,0 +1,34 @@
+import matplotlib.pyplot as plt
+
+# Data
+labels = ['Laptop', 'Mouse', 'Keyboard', 'Monitor']
+sizes = [50, 100, 75, 150]  # These add up to 375 (total stock)
+colors = ['#FFB6C1', '#87CEFA', '#98FB98', '#B39DDB']
+
+fig, ax = plt.subplots(figsize=(8, 8))
+
+# Draw donut chart for only 4 categories
+wedges, texts, autotexts = ax.pie(
+    sizes,
+    labels=labels,
+    colors=colors,
+    autopct='%1.1f%%',
+    startangle=90,
+    pctdistance=0.8,
+    wedgeprops=dict(width=0.3, edgecolor='white')
+)
+
+# Set aspect ratio to be equal so the pie is drawn as a circle
+ax.axis('equal')
+
+# Title
+plt.title('Inventory Stock Proportion (Total Stock: 375)', fontsize=14)
+
+# Show "Webcam (0 units)" label in red outside the chart
+plt.text(0.47, -1.15, 'Webcam (0 units)', color='red', fontsize=12, ha='left', fontweight='bold')
+
+# Adjust label font size
+for text in texts:
+    text.set_fontsize(13)
+
+plt.show()
